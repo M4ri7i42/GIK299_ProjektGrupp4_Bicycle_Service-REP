@@ -19,4 +19,4 @@ Artikelnummer;Benämning;Typ;Enhet;Pris;Saldo;Tid
 2003;PremiumService;Tjänst;st;2000;0;90
 2004;ElcykelUppdatering;Tjänst;st;500;0;30
 2005;ElcykelTillägg;Tjänst;st;200;0;15
-3001;TimPris;Arbete;tim;1000;;
+3001;TimPris;Arbete;tim;1000;
