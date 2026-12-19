@@ -30,7 +30,9 @@ internal class Program
             {
                 case "1":
                     Console.Clear();
-                    //put the variable here
+
+                    serviceTool.AdminLogin();
+
                     Console.WriteLine();
 
                     Console.Write("Press enter to continue: ");

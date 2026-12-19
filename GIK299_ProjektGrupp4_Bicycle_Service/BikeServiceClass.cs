@@ -17,14 +17,97 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
 
 
-        public void AdminLogin()
-        {
-            Console.WriteLine("Please type in username:");
 
-            for (int i = 0; i < )
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+        
+
+
+        public void Mechanic_ReadFile (int chosenFile_to_read)
+        {
+            Console.Clear();
+
+            string pathToPDF = "";
+
+            
+
+            
+
+
+            
+
+
+            if (chosenFile_to_read == 1)
             {
+                pathToPDF = @"C:\\Users\\mar14\\OneDrive - Högskolan Dalarna\\Högskolan dalarna Year 1\\OOP C_SHARP\\GIK299_ProjektGrupp4_Bicycle_Service\\Extra files (Assignments instructions + pdf for prices)\\VerkstadsLager.csv";
+                string[] read_pathToPDF = File.ReadAllLines(pathToPDF); // Reads all lines
+
+                for (int i = 1; i < read_pathToPDF.Length; i++)
+                {
+                    string[] splitLines = read_pathToPDF[i].Split(';'); // Splits all lines so that each column can be grabbed individually
+
+                    Console.WriteLine($"[{i}]");
+                    Console.WriteLine($"Article Number: {splitLines[0]}");
+                    Console.WriteLine($"Service: {splitLines[1]}");
+                    Console.WriteLine($"Type: {splitLines[2]}");
+                    Console.WriteLine($"Unit: {splitLines[3]}");
+                    Console.WriteLine($"Price: {splitLines[4]} kr");
+                    Console.WriteLine($"Time: {splitLines[5]} min");
+
+                    Console.WriteLine();
+
+
+                }
 
             }
+
+
+
+
+
+            //Console.WriteLine("Press respective number[] to pick what file to read");
+            //Console.WriteLine("[1] Services, Price & Time");
+            //              (OLD STUFF)
+
+
+
+            //for (int i = 1; i < read_pathToPDF.Length; i++) 
+            //{
+            //    string[] splitLines = read_pathToPDF[i].Split(';'); 
+
+            //    Console.WriteLine($"[{i}]");
+            //    Console.WriteLine($"Service: {splitLines[1]}");
+            //    Console.WriteLine($"Price: {splitLines[4]} kr");
+            //    Console.WriteLine($"Time: {splitLines[5]} min");
+
+            //    Console.WriteLine();
+            //}
+
+
+
+
+        }
+
+
+
+
+
+        public void AdminLogin()
+        {
+            //Console.WriteLine("Please type in username:"); // Log in window will be implemented later
+
 
 
 
@@ -39,8 +122,8 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
             switch (Console.ReadLine())
             {
                 case "1":
-                    Console.Clear();
-                    //put the variable here
+                    int chosenFile_To_read = 1;
+                    Mechanic_ReadFile(chosenFile_To_read);
                     Console.WriteLine();
 
                     Console.Write("Press enter to continue: ");
@@ -57,6 +140,16 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
                     Console.ReadLine();
                     Console.Clear();
                     break;
+
+                default:
+                    Console.Clear();
+                    Console.WriteLine("[ERROR] Input was not [1] or [2]");
+
+                    Console.Write("Press enter to continue: ");
+                    Console.ReadLine();
+                    Console.Clear();
+                    break;
+
             }
 
 
@@ -70,79 +163,6 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
 
 
-
-
-
-
-
-
-        public void PathSelection() // Currently not in use at all (Might delete)
-        {
-            Console.WriteLine("Press respective number[] to pick a file path");
-        }
-
-
-        public void ReadFile (int chosenFile_to_read)
-        {
-            string pathToPDF = "";
-
-            Console.WriteLine("* ───────────────< ─*─ # [MENY] # ─*─ >───────────── *");
-            Console.WriteLine("║   ~ [1] Tryck 1 för att se lager status ~          ║");
-            Console.WriteLine("║   ~ [2] Tryck 2 för att Se... (not decided yet)  ~ ║");
-            Console.WriteLine("* ────────────────< # ───<***>─── # >─────────────── *");
-
-
-            while (chosenFile_to_read != 1 && chosenFile_to_read != 2 && chosenFile_to_read != 3)
-            {
-                Console.Clear();
-                Console.WriteLine("[ERROR] Input was not an integer");
-                Console.WriteLine();
-                Console.WriteLine("* ───────────────< ─*─ # [MENY] # ─*─ >───────────── *");
-                Console.WriteLine("║   ~ [1] Tryck 1 för att se lager status ~          ║");
-                Console.WriteLine("║   ~ [2] Tryck 2 för att Se... (not decided yet)  ~ ║");
-                Console.WriteLine("* ────────────────< # ───<***>─── # >─────────────── *");
-
-            }
-
-
-            //Console.WriteLine("Press respective number[] to pick what file to read");
-            //Console.WriteLine("[1] Services, Price & Time");
-
-            if (chosenFile_to_read == 1)
-            {
-                pathToPDF = @"C:\\Users\\mar14\\OneDrive - Högskolan Dalarna\\Högskolan dalarna Year 1\\OOP C_SHARP\\GIK299_ProjektGrupp4_Bicycle_Service\\Extra files (Assignments instructions + pdf for prices)\\VerkstadsLager.csv";
-            }
-
-
-
-
-            string[] read_pathToPDF = File.ReadAllLines(pathToPDF); // Reads all lines
-
-
-
-            for (int i = 1; i < read_pathToPDF.Length; i++) // For every line...
-            {
-                string[] splitLines = read_pathToPDF[i].Split(';'); // Splits all lines so that each column can be grabbed individually
-
-                Console.WriteLine($"[{i}]");
-                Console.WriteLine($"Service: {splitLines[1]}");
-                Console.WriteLine($"Price: {splitLines[4]} kr");
-                Console.WriteLine($"Time: {splitLines[5]} min");
-
-                Console.WriteLine();
-            }
-
-
-
-            
-        }
-            
-
-
-
-
-
-        
 
 
 
