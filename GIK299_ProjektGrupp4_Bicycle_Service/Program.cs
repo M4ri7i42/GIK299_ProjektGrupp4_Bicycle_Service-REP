@@ -9,8 +9,9 @@ internal class Program
          BikeServiceClass serviceTool = new BikeServiceClass();
          //serviceTool.ReadFile(); // This is commented because I'm still experimenting with it
 
-        bool Meny = true;
-        while (Meny)
+        bool Meny1 = true;
+
+        while (Meny1)
         {
             Console.WriteLine("    |~Välkommen till Lekmans Verkstad~|");
             Console.WriteLine("~------------------------------------------~");
@@ -18,9 +19,10 @@ internal class Program
             Console.ReadLine();
             Console.Clear();
 
-            Console.WriteLine("* ───────────────< ─*─ # [MENY] # ─*─ >───────────── *");
+            Console.WriteLine("* ────────────< ─*─ # [HuvudMeny] # ─*─ >─────────── *");
             Console.WriteLine("║   ~ [1] Tryck 1 för att logga in som Admin ~       ║");
             Console.WriteLine("║   ~ [2] Tryck 2 för att Se servicealternativ ~     ║");                 
+            Console.WriteLine("║   ~ [3] Tryck 3 för att avsluta programmet ~       ║");                 
             Console.WriteLine("* ────────────────< # ───<***>─── # >─────────────── *");
            
             Console.WriteLine();
@@ -42,10 +44,27 @@ internal class Program
 
                 case "2":
                     Console.Clear();
-                    //put the variable here
+                    serviceTool.Meny2();
                     Console.WriteLine(); 
 
                     Console.Write("Press enter to continue: ");
+                    Console.ReadLine();
+                    Console.Clear();
+                    break;
+
+                case "3":
+                    Console.Clear();
+                    Console.WriteLine("Programmet avslutas");
+                    Console.Write("Tryck enter för att fortsätta: ");
+                    Console.ReadLine();
+                    Console.Clear();
+                    Environment.Exit(0);
+                    break;
+
+                default:
+                    Console.Clear();
+                    Console.WriteLine("Denna Tangent finns inte, Försök igen");
+                    Console.Write("Tryck enter för att fortsätta: ");
                     Console.ReadLine();
                     Console.Clear();
                     break;
