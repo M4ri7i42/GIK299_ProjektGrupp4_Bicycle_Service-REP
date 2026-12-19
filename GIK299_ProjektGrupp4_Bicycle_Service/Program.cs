@@ -12,7 +12,9 @@ internal class Program
         bool Meny = true;
         while (Meny)
         {
-            Console.WriteLine("Välkommen tryck enter för att fortsätta till menyn");
+            Console.WriteLine("    |~Välkommen till Lekmans Verkstad~|");
+            Console.WriteLine("~------------------------------------------~");
+            Console.WriteLine("|~Tryck enter för att fortsätta till menyn~|");
             Console.ReadLine();
             Console.Clear();
 
@@ -20,6 +22,10 @@ internal class Program
             Console.WriteLine("║   ~ [1] Tryck 1 för att logga in som Admin ~       ║");
             Console.WriteLine("║   ~ [2] Tryck 2 för att Se servicealternativ ~     ║");                 
             Console.WriteLine("* ────────────────< # ───<***>─── # >─────────────── *");
+           
+            Console.WriteLine();
+            Console.Write("Skriv här: ");
+
             switch (Console.ReadLine())
             {
                 case "1":
