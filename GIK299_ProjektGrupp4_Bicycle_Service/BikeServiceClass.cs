@@ -124,7 +124,30 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
             if (chosenFile_to_read == 1)
             {
-                pathToPDF = @"C:\\Users\\mar14\\OneDrive - Högskolan Dalarna\\Högskolan dalarna Year 1\\OOP C_SHARP\\GIK299_ProjektGrupp4_Bicycle_Service\\Extra files (Assignments instructions + pdf for prices)\\VerkstadsLager.csv";
+                //pathToPDF = @"C:\\Users\\mar14\\OneDrive - Högskolan Dalarna\\Högskolan dalarna Year 1\\OOP C_SHARP\\GIK299_ProjektGrupp4_Bicycle_Service\\Extra files (Assignments instructions + pdf for prices)\\VerkstadsLager.csv";
+
+                //string docs = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+
+                //string docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+                //string path = Path.Combine(docs, "(folder?)", "VerkstadsLager.csv");
+                pathToPDF = (Path.GetFullPath("VerkstadsLager.csv"));
+
+
+                //Console.WriteLine(pathToPDF);
+                //Console.ReadLine();
+
+                
+                //string path = 
+
+                //                                  [[Do a path for each developer and then a default in download folder]]
+
+
+
+
+
+
+                //pathToPDF = Path.Combine(AppContext.BaseDirectory, "Extra files (Assignments instructions + pdf for prices)", "VerkstadsLager.csv");
+
                 string[] read_pathToPDF = File.ReadAllLines(pathToPDF); // Reads all lines
 
                 for (int i = 1; i < read_pathToPDF.Length; i++)
