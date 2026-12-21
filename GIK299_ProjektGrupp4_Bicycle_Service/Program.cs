@@ -7,7 +7,6 @@ internal class Program
     {
 
          BikeServiceClass serviceTool = new BikeServiceClass();
-         // serviceTool.ReadFile(); // This is commented because I'm still experimenting with it
 
         bool Meny1 = true;
 
@@ -36,6 +35,10 @@ internal class Program
                     serviceTool.AdminLogin();
 
                     Console.WriteLine();
+
+
+
+
 
                     Console.Write("Press enter to continue: ");
                     Console.ReadLine();
