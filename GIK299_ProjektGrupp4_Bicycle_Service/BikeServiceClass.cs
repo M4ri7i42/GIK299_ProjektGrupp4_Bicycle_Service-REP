@@ -1,34 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
 namespace GIK299_ProjektGrupp4_Bicycle_Service
 {
     internal class BikeServiceClass
-    {
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-            
-
-            
+    {            
         public void Meny2()
         {
             bool Meny2 = true;
@@ -114,14 +92,6 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
             string path = "";
 
-            
-
-            
-
-
-            
-
-
             if (chosenFile_to_read == 1)
             {
                 //pathToPDF = @"C:\\Users\\mar14\\OneDrive - Högskolan Dalarna\\Högskolan dalarna Year 1\\OOP C_SHARP\\GIK299_ProjektGrupp4_Bicycle_Service\\Extra files (Assignments instructions + pdf for prices)\\VerkstadsLager.csv";
@@ -173,87 +143,7 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
 
 
-        public void AdminLogin()
-        {
-            Console.WriteLine("Please type in username:"); 
-            string username_Input = Console.ReadLine();
-            Console.WriteLine("Please type in password:"); 
-            string password_Input = Console.ReadLine();
-
-
-            AdminLogin_Check(username_Input, password_Input);
-
-
-
-
-            Console.WriteLine("You made it out of the loop?! No way!");
-            Console.ReadLine();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-            Console.WriteLine("* ───────────────< ─*─ # [MENY] # ─*─ >───────────── *");
-            Console.WriteLine("║   ~ [1] Tryck 1 för att visa lager status ~        ║");
-            Console.WriteLine("║   ~ [2] Tryck 2 för att Se servicealternativ ~     ║");
-            Console.WriteLine("* ────────────────< # ───<***>─── # >─────────────── *");
-            switch (Console.ReadLine())
-            {
-                case "1":
-                    int chosenFile_To_read = 1;
-                    Mechanic_ReadFile(chosenFile_To_read);
-                    Console.WriteLine();
-
-                    Console.Write("Press enter to continue: ");
-                    Console.ReadLine();
-                    Console.Clear();
-                    break;
-
-                case "2":
-                    Console.Clear();
-                    //put the variable here
-                    Console.WriteLine();
-
-                    Console.Write("Press enter to continue: ");
-                    Console.ReadLine();
-                    Console.Clear();
-                    break;
-
-                default:
-                    Console.Clear();
-                    Console.WriteLine("[ERROR] Input was not [1] or [2]");
-
-                    Console.Write("Press enter to continue: ");
-                    Console.ReadLine();
-                    Console.Clear();
-                    break;
-
-            }
-
-
-
-
-        }
-
+        
 
 
 
@@ -279,17 +169,26 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
 
 
-        private void AdminLogin_Check(string username_Input, string password_Input)
+        public bool AdminLogin_Check()
         {
-            int redoLogin_orContinue = 0;
+            bool foundAccount = false; // A check used to check if an account was found or not with the input details
+            int redo_or_leave = 0;
+            bool replayLoop = true; // Makse it possible to try and login multiple times if the first attempt failed
 
-            while (redoLogin_orContinue != 2)
+            string path = (Path.GetFullPath("InloggningsKonton.csv")); // Sets the path for where to look for the file
+            string[] read_path = File.ReadAllLines(path); // The found data is stored in here
+
+
+
+            Console.WriteLine("Please type in username:");
+            string username_Input = Console.ReadLine();
+            Console.WriteLine("Please type in password:");
+            string password_Input = Console.ReadLine();
+
+            while (replayLoop == true)
             {
-                int foundAccount= 0;
-                string path = "";
-                path = (Path.GetFullPath("InloggningsKonton.csv"));
-                string[] read_path = File.ReadAllLines(path);
-
+                foundAccount = false; // A check used to check if an account was found or not with the input details
+                
                 for (int i = 1; i < read_path.Length; i++)
                 {
                     string[] splitLines = read_path[i].Split(';');
@@ -298,95 +197,43 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
                     if (username_Input == splitLines[0] && password_Input == splitLines[1])
                     {
                         Console.Clear();
-                        foundAccount++;
+                        foundAccount = true;
                         Console.WriteLine($"[Success] '{username_Input}' was found in the database");
-                        Console.WriteLine("Move onto password? Press [2]");
-                        redoLogin_orContinue = 2;
+                        replayLoop = false;
                         break;
                     }
                 }
-                if (foundAccount == 0)
+                if (foundAccount == false)
                 {
                     Console.Clear();
                     Console.WriteLine($"[ERROR] Incorrect login details");
-                    redoLogin_orContinue = 1;
+                    Console.WriteLine("Press [1] to try again: ");
+                    Console.WriteLine("Press [2] to exit login window");
 
+                    while (!int.TryParse(Console.ReadLine(), out redo_or_leave))
+                    {
+                        Console.Clear();
+                        Console.WriteLine("[ERROR] Input was not [1] or [2]");
+                        Console.WriteLine("Press [1] to try again: ");
+                        Console.WriteLine("Press [2] to exit login window");
+                    }
+
+                    if (redo_or_leave == 1)
+                    {
+                        Console.WriteLine("Please type in username:");
+                        username_Input = Console.ReadLine();
+                        Console.WriteLine("Please type in password:");
+                        password_Input = Console.ReadLine();
+                    }
+
+                    else if (redo_or_leave == 2)
+                    {
+                        replayLoop = false;
+                    }
                 }
-
-
-
-                if (redoLogin_orContinue == 1)
-                {
-                    Console.WriteLine("Please type in username:");
-                    username_Input = Console.ReadLine();
-                    Console.WriteLine("Please type in password:");
-                    password_Input = Console.ReadLine();
-                }
-            } 
+            }
+            return foundAccount;
         }
-
-
-
-
-        //private void PasswordLogin_UsernameCheck(string password_Input)
-        //{
-        //    int redoPassword_orContinue = 0;
-
-        //    while (redoPassword_orContinue != 2)
-        //    {
-        //        int foundPassword = 0;
-        //        string path = "";
-        //        path = (Path.GetFullPath("InloggningsKonton.csv"));
-        //        string[] read_path = File.ReadAllLines(path);
-
-        //        for (int i = 1; i < read_path.Length; i++)
-        //        {
-        //            string[] splitLines = read_path[i].Split(';');
-
-
-        //            if (password_Input == splitLines[0])
-        //            {
-        //                Console.Clear();
-        //                foundPassword++;
-        //                Console.WriteLine($"[Success] {username_Input} was found in the database");
-        //                break;
-        //            }
-        //        }
-        //        if (foundUsername == 0)
-        //        {
-        //            Console.Clear();
-        //            Console.WriteLine($"[ERROR] {username_Input} was not found in the database");
-        //        }
-
-        //        Console.WriteLine("Type again? Press [1]");
-        //        Console.WriteLine("Move onto password? Press [2]");
-
-        //        while (!int.TryParse(Console.ReadLine(), out redoUsername_orContinue))
-        //        {
-        //            Console.Clear();
-        //            Console.WriteLine("[ERROR] Input was not [1] or [2]");
-        //            Console.WriteLine("Type again? Press [1]");
-        //            Console.WriteLine("Move onto password? Press [2]");
-        //        }
-
-        //        if (redoUsername_orContinue == 1)
-        //        {
-        //            Console.Clear();
-        //            Console.WriteLine("Please type in username:");
-        //            username_Input = Console.ReadLine();
-        //        }
-        //    }
-        //}
-
-
-
-
-
-
-
-
-
-
 
 
 
