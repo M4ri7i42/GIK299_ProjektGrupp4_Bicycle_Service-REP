@@ -31,37 +31,17 @@ internal class Program
             {
                 case "1":
                     Console.Clear();
-
-                    // Goal of the day! 
-                    // Find out if you can return a value and grab it with a class and method
-
-
-
-
-                    //bool aBool = serviceTool.TestMethod();
-                    //Console.WriteLine(aBool);
-
-                    //Console.ReadLine();
-
-
-                    // Bingo, baby!
-
-
-
-
-                    //serviceTool.AdminLogin();
-
-                    bool successful_Login = serviceTool.AdminLogin_Check();
+                    bool successful_Login = serviceTool.AdminLogin();
 
 
                     if (successful_Login)
                     {
-                        Console.WriteLine($"successful_Login was {successful_Login}!");
+                        serviceTool.login_Successful_UserOptions(); // Displays the possible options for the mechanic
                     }
-
+                    
                     else if (!successful_Login)
                     {
-                        Console.WriteLine($"successful_Login was {successful_Login}...");
+                    
                     }
 
                     Console.Write("Press enter to continue: ");

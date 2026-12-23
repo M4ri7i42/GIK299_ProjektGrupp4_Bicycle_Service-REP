@@ -16,7 +16,7 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
             {
 
                 Console.WriteLine("* ───────────────< ─*─ # [MENY] # ─*─ >───────────── *");
-                Console.WriteLine("║   ~ [1] Tryck 1 för att anmäla skåda ~             ║");
+                Console.WriteLine("║   ~ [1] Tryck 1 för att anmäla skada ~             ║");
                 Console.WriteLine("║   ~ [2] Tryck 2 för att byta hjul ~                ║");
                 Console.WriteLine("║   ~ [3] Tryck 3 för att avsluta programmet ~       ║");
                 Console.WriteLine("║   ~ [4] Tryck 4 för att flytta till huvudmenyn ~   ║");
@@ -81,9 +81,122 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
 
 
-        
 
-        
+
+
+
+
+
+
+
+
+
+
+
+
+        public void login_Successful_UserOptions()
+        {
+            bool usingMenu = true;
+
+
+            while (usingMenu)
+            {
+
+                Console.WriteLine("* ───────────────< ─*─ # [MENY] # ─*─ >───────────── *");
+                Console.WriteLine("║   ~ [1] Press 1 to display Bookings ~              ║");
+                Console.WriteLine("║   ~ [2] Press 2 to create an order ~               ║");
+                Console.WriteLine("║   ~ [3] Press 3 to display logs ~                  ║");
+                Console.WriteLine("║   ~ [4] Press 5 to print out reciept ~             ║");
+                Console.WriteLine("║   ~ [5] Press 5 to leave menu ~                    ║");
+                Console.WriteLine("* ────────────────< # ───<***>─── # >─────────────── *");
+
+                Console.WriteLine();
+                Console.Write("Write here: ");
+
+                switch (Console.ReadLine())
+                {
+                    case "1":
+                        Console.Clear();
+                        //put the variable here
+                        Console.WriteLine();
+
+                        Console.Write("Press enter to continue: ");
+                        Console.ReadLine();
+                        Console.Clear();
+                        break;
+
+                    case "2":
+                        Console.Clear();
+                        //put the variable here
+                        Console.WriteLine();
+
+                        Console.Write("Press enter to continue: ");
+                        Console.ReadLine();
+                        Console.Clear();
+                        break;
+
+                    case "3":
+                        Console.Clear();
+                        Console.Write("Press enter to continue: ");
+                        Console.ReadLine();
+                        Console.Clear();
+                        Environment.Exit(0);
+                        break;
+
+                    case "4":
+                        Console.Clear();
+
+                        Console.WriteLine();
+
+                        Console.Write("Press enter to continue: ");
+                        Console.ReadLine();
+                        Console.Clear();
+                        break;
+
+                    case "5":
+                        Console.Clear();
+                        usingMenu = false;
+                        break;
+
+
+                    default:
+                        Console.Clear();
+                        Console.WriteLine("Key press invalid");
+                        Console.Write("Press enter to continue: ");
+                        Console.ReadLine();
+                        Console.Clear();
+                        break;
+                }
+
+
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
         public void Mechanic_ReadFile (int chosenFile_to_read)
@@ -169,7 +282,7 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
 
 
-        public bool AdminLogin_Check()
+        public bool AdminLogin()
         {
             bool foundAccount = false; // A check used to check if an account was found or not with the input details
             int redo_or_leave = 0;
@@ -198,7 +311,6 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
                     {
                         Console.Clear();
                         foundAccount = true;
-                        Console.WriteLine($"[Success] '{username_Input}' was found in the database");
                         replayLoop = false;
                         break;
                     }
