@@ -15,11 +15,25 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
             while (Meny2)
             {
 
+
+
+                // Add a method that displays the times and prices
+
+
+                DisplayServiceAlternatives();
+
+                Console.WriteLine();
+                Console.Write("Press enter to continue: ");
+                Console.ReadLine();
+                Console.Clear();
+
+
+
                 Console.WriteLine("* ───────────────< ─*─ # [MENY] # ─*─ >───────────── *");
                 Console.WriteLine("║   ~ [1] Tryck 1 för att anmäla skada ~             ║");
                 Console.WriteLine("║   ~ [2] Tryck 2 för att byta hjul ~                ║");
-                Console.WriteLine("║   ~ [3] Tryck 3 för att avsluta programmet ~       ║");
-                Console.WriteLine("║   ~ [4] Tryck 4 för att flytta till huvudmenyn ~   ║");
+                Console.WriteLine("║   ~ [3] Tryck 3 för att boka specifik service ~    ║");
+                Console.WriteLine("║   ~ [4] Tryck 4 för att avsluta programmet ~       ║");
                 Console.WriteLine("* ────────────────< # ───<***>─── # >─────────────── *");
 
                 Console.WriteLine();
@@ -47,15 +61,8 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
                         Console.Clear();
                         break;
 
-                    case "3":
-                        Console.Clear();
-                        Console.Write("Programmet avslutas, Tryck enter: ");
-                        Console.ReadLine();
-                        Console.Clear();
-                        Environment.Exit(0);
-                        break;
 
-                    case "4":
+                    case "3":
                         Console.Clear();
 
                         Console.WriteLine();
@@ -64,6 +71,16 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
                         Console.ReadLine();
                         Console.Clear();
                         return;
+
+
+                    case "4":
+                        Console.Clear();
+                        Console.Write("Programmet avslutas, Tryck enter: ");
+                        Console.ReadLine();
+                        Console.Clear();
+                        Environment.Exit(0);
+                        break;
+
 
                     default:
                         Console.Clear();
@@ -104,10 +121,11 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
                 Console.WriteLine("* ───────────────< ─*─ # [MENY] # ─*─ >───────────── *");
                 Console.WriteLine("║   ~ [1] Press 1 to display Bookings ~              ║");
-                Console.WriteLine("║   ~ [2] Press 2 to create an order ~               ║");
-                Console.WriteLine("║   ~ [3] Press 3 to display logs ~                  ║");
-                Console.WriteLine("║   ~ [4] Press 5 to print out reciept ~             ║");
-                Console.WriteLine("║   ~ [5] Press 5 to leave menu ~                    ║");
+                Console.WriteLine("║   ~ [2] Press 2 to display Storage ~               ║");
+                Console.WriteLine("║   ~ [3] Press 3 to create an Order ~               ║");
+                Console.WriteLine("║   ~ [4] Press 4 to display Logs ~                  ║");
+                Console.WriteLine("║   ~ [5] Press 5 to print out a Reciept ~           ║");
+                Console.WriteLine("║   ~ [6] Press 6 to leave Menu ~                    ║");
                 Console.WriteLine("* ────────────────< # ───<***>─── # >─────────────── *");
 
                 Console.WriteLine();
@@ -153,7 +171,19 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
                         Console.Clear();
                         break;
 
+
                     case "5":
+                        Console.Clear();
+
+                        Console.WriteLine();
+
+                        Console.Write("Press enter to continue: ");
+                        Console.ReadLine();
+                        Console.Clear();
+                        break;
+
+
+                    case "6":
                         Console.Clear();
                         usingMenu = false;
                         break;
@@ -175,6 +205,33 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
 
 
+
+
+
+        private void DisplayServiceAlternatives()
+        {
+            Console.Clear();
+
+            string path = "";
+
+
+            path = (Path.GetFullPath("ServiceAlternativ.csv"));
+
+
+            string[] read_path = File.ReadAllLines(path); // Reads all lines
+
+            for (int i = 1; i < read_path.Length; i++)
+            {
+                string[] splitLines = read_path[i].Split(';'); // Splits all lines so that each column can be grabbed individually
+
+                Console.WriteLine($"[{i}]");
+                Console.WriteLine($"Service: {splitLines[0]}");
+                Console.WriteLine($"Price: {splitLines[1]} kr");
+                Console.WriteLine($"Time: {splitLines[2]} min");
+                Console.WriteLine();
+            }
+
+        }
 
 
 
