@@ -6,7 +6,21 @@ using System.Text;
 namespace GIK299_ProjektGrupp4_Bicycle_Service
 {
     internal class BikeServiceClass
-    {            
+    {
+
+        
+        
+        
+
+
+
+
+
+
+
+
+
+
         public void Meny2()
         {
             bool Meny2 = true;
@@ -66,6 +80,10 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
                         Console.Clear();
 
                         Console.WriteLine();
+
+                        DisplayBookings();
+
+                        AddBooking();
 
                         Console.Write("Tryck enter för att fortsätta till huvudmenyn: ");
                         Console.ReadLine();
@@ -238,11 +256,210 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
 
 
+        public void DisplayBookings()
+        {
+            Console.Clear();
+
+            string path = "";
+
+
+            path = (Path.GetFullPath("Bokningar.csv"));
+
+
+            string[] read_path = File.ReadAllLines(path); // Reads all lines
+
+            for (int i = 1; i < read_path.Length; i++)
+            {
+                string[] splitLines = read_path[i].Split(';'); // Splits all lines so that each column can be grabbed individually
+
+                Console.WriteLine($"[{i}]");
+                Console.WriteLine($"BokningsID: {splitLines[0]}");
+                Console.WriteLine($"Namn: {splitLines[1]}");
+                Console.WriteLine($"Tjänst: {splitLines[2]}");
+                Console.WriteLine($"Start Tid: {splitLines[3]}");
+                Console.WriteLine($"Slut Tid: {splitLines[4]}");
+                Console.WriteLine();
+            }
+
+        }
+
+
+        private void AddBooking()
+        {
+            Console.Clear();
+            Console.WriteLine("Type Booking Name: ");
+
+            string bookingName = Console.ReadLine();
+
+            while (bookingName == "")
+            {
+                Console.Clear();
+                Console.WriteLine("[ERROR] Empty input");
+                Console.WriteLine("Type Booking Name: ");
+                bookingName = Console.ReadLine();
+            }
+
+            Console.WriteLine($"Booking name: {bookingName}");
+
+
+            Console.Clear();
+            List<string> enumOptions = Enum.GetNames<ServiceAlternatives_Options>().ToList(); // Grabs the Enum's values and puts them in a List 
+
+
+            
+            
+            int chosenService = 0;
+
+            while (chosenService == 0)
+            {
+                for (int i = 0; i < enumOptions.Count; i++)
+                {
+                    Console.WriteLine($"[{i + 1}] {enumOptions[i]}");
+                }
+
+                Console.WriteLine();
+                Console.WriteLine("Please pick one of the services displayed above:");
+                Console.WriteLine("To choose an option, type the corresponding number []:");
+
+
+                while (!int.TryParse(Console.ReadLine(), out chosenService) || chosenService != 1 && chosenService != 2 && chosenService != 3 && chosenService != 4 && chosenService != 5)
+                {
+                    Console.Clear();
+                    for (int i = 0; i < enumOptions.Count; i++)
+                    {
+                        Console.WriteLine($"[{i + 1}] {enumOptions[i]}");
+                    }
+
+                    Console.WriteLine();
+                    Console.WriteLine("[ERROR] Input was not an integer or between 1-6");
+                    Console.WriteLine("Please pick one of the services displayed above:");
+                    Console.WriteLine("To choose an option, type the corresponding number []:");
+
+                    chosenService = 0;
+                }
+
+                string selectedService = "";
+
+                if (chosenService == 1)
+                {
+                    selectedService = ServiceAlternatives_Options.BasService.ToString();
+                }
+
+                if (chosenService == 2)
+                {
+                    selectedService = ServiceAlternatives_Options.StandardService.ToString();
+                }
+
+                if (chosenService == 3)
+                {
+                    selectedService = ServiceAlternatives_Options.PremiumService.ToString();
+                }
+
+                if (chosenService == 4)
+                {
+                    selectedService = ServiceAlternatives_Options.ElCykelUppdatering.ToString();
+                }
+
+                if (chosenService == 5)
+                {
+                    selectedService = ServiceAlternatives_Options.ElCykelTillagg.ToString();
+                }
+
+                Console.WriteLine(selectedService);
+            }
+
+
+            // A document for reading available times between 8-17
+            // Needs a button for the selection of time. (I suggest that we)
+
+            Console.WriteLine("choose appointment: ");
+            string preferredTime = Console.ReadLine().Replace(":", "");
+
+            while (preferredTime == "")
+            {
+                Console.Clear();
+                Console.WriteLine("[ERROR] Empty input");
+                Console.WriteLine("Choose a Booking time: ");
+                preferredTime = Console.ReadLine().Replace(":", "");
+            }
+
+            Console.WriteLine($"Preferred time: {preferredTime}");
+
+
+            
 
 
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+        }
+
+
+        private enum ServiceAlternatives_Options
+        {
+            BasService,
+            StandardService,
+            PremiumService,
+            ElCykelUppdatering,
+            ElCykelTillagg
+        }
+
+
+
+
+
+
+        //public void While_Input_Is_Wrong_ENUM(string chosenENUM, string request, string userInput)
+        //{
+        //    // Run through a loop of the ENUM!
+
+        //    Enum LocalENUM = Enum.Parse<ServiceAlternatives_Options>(chosenENUM, ignoreCase: true);
+
+
+            
+        //    List <string> enumOptions = Enum.GetNames<ServiceAlternatives_Options>().ToList(); // Grabs the Enum's values and puts them in a List 
+
+            
+
+
+
+
+        //    Console.WriteLine($"{request}");
+        //    Console.WriteLine();
+
+        //    for (int i = 0; i < enumOptions.Count; i++)
+        //    {
+        //        Console.WriteLine($"[{i + 1}] {enumOptions[i]}");
+        //    }
+
+
+        //    Console.ReadLine();
+
+        //    //while (!userInput = )
+        //    //{
+
+        //    //}
+
+        //    //Console.Clear();
+        //    //Console.WriteLine("[ERROR] Input was not correct");
+
+        //}
+            
+
+            
 
 
 

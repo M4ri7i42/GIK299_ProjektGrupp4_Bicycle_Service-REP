@@ -6,7 +6,13 @@ internal class Program
     static void Main(string[] args)
     {
 
-         BikeServiceClass serviceTool = new BikeServiceClass();
+        BikeServiceClass serviceTool = new BikeServiceClass();
+
+
+
+        //serviceTool.While_Input_Is_Wrong_ENUM("Message one", "Message 2", "Message 3");
+
+
 
         bool Meny1 = true;
 
@@ -20,10 +26,10 @@ internal class Program
 
             Console.WriteLine("* ────────────< ─*─ # [HuvudMeny] # ─*─ >─────────── *");
             Console.WriteLine("║   ~ [1] Tryck 1 för att logga in som Admin ~       ║");
-            Console.WriteLine("║   ~ [2] Tryck 2 för att Se servicealternativ ~     ║");                 
-            Console.WriteLine("║   ~ [3] Tryck 3 för att avsluta programmet ~       ║");                 
+            Console.WriteLine("║   ~ [2] Tryck 2 för att Se servicealternativ ~     ║");
+            Console.WriteLine("║   ~ [3] Tryck 3 för att avsluta programmet ~       ║");
             Console.WriteLine("* ────────────────< # ───<***>─── # >─────────────── *");
-           
+
             Console.WriteLine();
             Console.Write("Skriv här: ");
 
@@ -38,10 +44,10 @@ internal class Program
                     {
                         serviceTool.login_Successful_UserOptions(); // Displays the possible options for the mechanic
                     }
-                    
+
                     else if (!successful_Login)
                     {
-                    
+
                     }
 
                     Console.Write("Press enter to continue: ");
@@ -52,7 +58,7 @@ internal class Program
                 case "2":
                     Console.Clear();
                     serviceTool.Meny2();
-                    Console.WriteLine(); 
+                    Console.WriteLine();
 
                     Console.Write("Press enter to continue: ");
                     Console.ReadLine();
@@ -80,7 +86,7 @@ internal class Program
 
         }
     }
-    }
+}
 
 
 
