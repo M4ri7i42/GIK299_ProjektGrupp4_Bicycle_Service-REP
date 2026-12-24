@@ -6,11 +6,10 @@ internal class Program
     static void Main(string[] args)
     {
 
-        BikeServiceClass serviceTool = new BikeServiceClass();
+        //BikeServiceClass serviceTool = new BikeServiceClass();
 
 
 
-        //serviceTool.While_Input_Is_Wrong_ENUM("Message one", "Message 2", "Message 3");
 
 
 
@@ -37,15 +36,15 @@ internal class Program
             {
                 case "1":
                     Console.Clear();
-                    bool successful_Login = serviceTool.AdminLogin();
+                    //bool successful_Login = serviceTool.AdminLogin();
 
 
-                    if (successful_Login)
+                    //if (successful_Login)
                     {
-                        serviceTool.login_Successful_UserOptions(); // Displays the possible options for the mechanic
+                        //serviceTool.login_Successful_UserOptions(); // Displays the possible options for the mechanic
                     }
 
-                    else if (!successful_Login)
+                    //else if (!successful_Login)
                     {
 
                     }
@@ -57,7 +56,7 @@ internal class Program
 
                 case "2":
                     Console.Clear();
-                    serviceTool.Meny2();
+                    //serviceTool.Meny2();
                     Console.WriteLine();
 
                     Console.Write("Press enter to continue: ");
