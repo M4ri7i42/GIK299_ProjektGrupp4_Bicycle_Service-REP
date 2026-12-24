@@ -6,30 +6,101 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 {
     internal class Menus
     {
+        
+        GeneralMethods generalMethod = new GeneralMethods();
+        CustomerMethods customerMethod = new CustomerMethods();
+        AdminMethods adminMethod = new AdminMethods();
 
-
-        public void Meny2()
+        // The first menu that the user sees
+        public void MainMenu()
         {
-            bool Meny2 = true;
+            bool activeMenu = true;
 
-
-            while (Meny2)
+            while (activeMenu)
             {
+                Console.WriteLine("    |~Välkommen till Lekmans Verkstad~|");
+                Console.WriteLine("~------------------------------------------~");
+                Console.WriteLine("|~Tryck enter för att fortsätta till menyn~|");
+                Console.ReadLine();
+                Console.Clear();
 
-
-
-                // Add a method that displays the times and prices
-
-
-                //DisplayServiceAlternatives();
+                Console.WriteLine("* ────────────< ─*─ # [HuvudMeny] # ─*─ >─────────── *");
+                Console.WriteLine("║   ~ [1] Tryck 1 för att logga in som Admin ~       ║");
+                Console.WriteLine("║   ~ [2] Tryck 2 för att Se servicealternativ ~     ║");
+                Console.WriteLine("║   ~ [3] Tryck 3 för att avsluta programmet ~       ║");
+                Console.WriteLine("* ────────────────< # ───<***>─── # >─────────────── *");
 
                 Console.WriteLine();
-                Console.Write("Press enter to continue: ");
+                Console.Write("Skriv här: ");
+
+                switch (Console.ReadLine())
+                {
+                    case "1":
+                        Console.Clear();
+                        bool loginAttempt = adminMethod.LoginMethod();
+
+                        if (loginAttempt)
+                        {
+                            AdminMenu();
+                        }
+
+                        Console.Write("Press enter to continue: ");
+                        Console.ReadLine();
+                        Console.Clear();
+                        break;
+
+                    case "2":
+                        Console.Clear();
+                        CustomerMenu(); // Displays the menu for customers
+                        Console.WriteLine();
+
+                        Console.Write("Press enter to continue: ");
+                        Console.ReadLine();
+                        Console.Clear();
+                        break;
+
+                    case "3":
+                        Console.Clear();
+                        Console.WriteLine("Programmet avslutas");
+                        Console.Write("Tryck enter för att fortsätta: ");
+                        Console.ReadLine();
+                        Console.Clear();
+                        Environment.Exit(0);
+                        break;
+
+                    default:
+                        Console.Clear();
+                        Console.WriteLine("Denna Tangent finns inte, Försök igen");
+                        Console.Write("Tryck enter för att fortsätta: ");
+                        Console.ReadLine();
+                        Console.Clear();
+                        break;
+                }
+
+
+            }
+        }
+        
+
+        // The menu shown if the user is a customer
+        public void CustomerMenu()
+        {
+            bool activeMenu = true;
+
+
+            while (activeMenu)
+            { 
+                generalMethod.DisplayServiceAlternatives();
+
+                Console.WriteLine();
+                Console.Write("Tryck enter för att fortsätta: ");
                 Console.ReadLine();
                 Console.Clear();
 
 
 
+
+                Console.Clear();
                 Console.WriteLine("* ───────────────< ─*─ # [MENY] # ─*─ >───────────── *");
                 Console.WriteLine("║   ~ [1] Tryck 1 för att anmäla skada ~             ║");
                 Console.WriteLine("║   ~ [2] Tryck 2 för att byta hjul ~                ║");
@@ -100,21 +171,10 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
             }
         }
 
+        
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-        public void login_Successful_UserOptions()
+        // The menu shown if the user is an Admin/Mechanic/Owner
+        public void AdminMenu()
         {
             bool usingMenu = true;
 

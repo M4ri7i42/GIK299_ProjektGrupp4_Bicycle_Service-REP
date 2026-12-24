@@ -6,13 +6,15 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 {
     internal class AdminMethods
     {
-        public bool AdminLogin()
+
+        // Put here because the Customers didn't need an account but can be used for both
+        public bool LoginMethod()
         {
             bool foundAccount = false; // A check used to check if an account was found or not with the input details
             int redo_or_leave = 0;
             bool replayLoop = true; // Makse it possible to try and login multiple times if the first attempt failed
 
-            string path = (Path.GetFullPath("InloggningsKonton.csv")); // Sets the path for where to look for the file
+            string path = (Path.GetFullPath("Accounts.csv")); // Sets the path for where to look for the file
             string[] read_path = File.ReadAllLines(path); // The found data is stored in here
 
 
@@ -56,6 +58,7 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
                     if (redo_or_leave == 1)
                     {
+                        Console.Clear();
                         Console.WriteLine("Please type in username:");
                         username_Input = Console.ReadLine();
                         Console.WriteLine("Please type in password:");
@@ -72,8 +75,84 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
         }
 
 
+        // Put here because only the Admin is allowed to see all bookings
 
-        private void ReadExistingAccounts()
+        // [Think... Is a CSV file the best option here?] [How about putting it in a list first?]
+        // [I believe that we will start by creating a class for handling such a thing through a list and then shove those values into the CSV file. Empty values will either get the name 'empty' or 'null']
+        public void DisplayAllBookings()
+        {
+            Console.Clear();
+
+            string path = "";
+
+
+            path = (Path.GetFullPath("Bookings.csv"));
+
+
+            string[] read_path = File.ReadAllLines(path); // Reads all lines
+
+            for (int i = 1; i < read_path.Length; i++)
+            {
+                string[] splitLines = read_path[i].Split(';'); // Splits all lines so that each column can be grabbed individually
+
+                Console.WriteLine($"[{i}]");
+                Console.WriteLine($"Booking ID: {splitLines[0]}");
+                Console.WriteLine($"Name: {splitLines[1]}");
+                Console.WriteLine($"Service: {splitLines[2]}");
+                Console.WriteLine($"Start Time: {splitLines[3]}");
+                Console.WriteLine($"End Time: {splitLines[4]}");
+                Console.WriteLine();
+            }
+
+        }
+
+
+
+
+
+        public void AddBooking()
+        {
+            // Include an auto increment value for ID session // Make it not repeat (Store the values in a list perhaps?)
+
+            // Set true on empty spots in the list?
+
+            List<string> sessionID = new List<string>();
+            sessionID = []; // A list that will keep track of the session ID. This way the same ID won't be repeated twice
+
+
+
+
+
+
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // Currently not in use [DELETE?]
+        private void DisplayExistingAccounts_IncludingPassword()
         {
             string path = "";
             path = (Path.GetFullPath("InloggningsKonton.csv"));
@@ -94,88 +173,6 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
 
 
-
-        public void DisplayBookings()
-        {
-            Console.Clear();
-
-            string path = "";
-
-
-            path = (Path.GetFullPath("Bokningar.csv"));
-
-
-            string[] read_path = File.ReadAllLines(path); // Reads all lines
-
-            for (int i = 1; i < read_path.Length; i++)
-            {
-                string[] splitLines = read_path[i].Split(';'); // Splits all lines so that each column can be grabbed individually
-
-                Console.WriteLine($"[{i}]");
-                Console.WriteLine($"BokningsID: {splitLines[0]}");
-                Console.WriteLine($"Namn: {splitLines[1]}");
-                Console.WriteLine($"Tjänst: {splitLines[2]}");
-                Console.WriteLine($"Start Tid: {splitLines[3]}");
-                Console.WriteLine($"Slut Tid: {splitLines[4]}");
-                Console.WriteLine();
-            }
-
-        }
-
-
-
-        public void Mechanic_ReadFile(int chosenFile_to_read)
-        {
-            Console.Clear();
-
-            string path = "";
-
-            if (chosenFile_to_read == 1)
-            {
-                //pathToPDF = @"C:\\Users\\mar14\\OneDrive - Högskolan Dalarna\\Högskolan dalarna Year 1\\OOP C_SHARP\\GIK299_ProjektGrupp4_Bicycle_Service\\Extra files (Assignments instructions + pdf for prices)\\VerkstadsLager.csv";
-
-                //string docs = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-
-                //string docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-                //string path = Path.Combine(docs, "(folder?)", "VerkstadsLager.csv");
-                path = (Path.GetFullPath("VerkstadsLager.csv"));
-
-
-                //Console.WriteLine(pathToPDF);
-                //Console.ReadLine();
-
-
-                //string path = 
-
-                //                                  [[Do a path for each developer and then a default in download folder]]
-
-
-
-
-
-
-                //pathToPDF = Path.Combine(AppContext.BaseDirectory, "Extra files (Assignments instructions + pdf for prices)", "VerkstadsLager.csv");
-
-                string[] read_path = File.ReadAllLines(path); // Reads all lines
-
-                for (int i = 1; i < read_path.Length; i++)
-                {
-                    string[] splitLines = read_path[i].Split(';'); // Splits all lines so that each column can be grabbed individually
-
-                    Console.WriteLine($"[{i}]");
-                    Console.WriteLine($"Article Number: {splitLines[0]}");
-                    Console.WriteLine($"Service: {splitLines[1]}");
-                    Console.WriteLine($"Type: {splitLines[2]}");
-                    Console.WriteLine($"Unit: {splitLines[3]}");
-                    Console.WriteLine($"Price: {splitLines[4]} kr");
-                    Console.WriteLine($"Time: {splitLines[5]} min");
-
-                    Console.WriteLine();
-
-
-                }
-            }
-        }
 
 
 
