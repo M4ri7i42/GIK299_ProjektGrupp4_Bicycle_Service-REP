@@ -1,0 +1,3 @@
+BookningID;Name;Service;StartTime;EndTid;AvailableOrTaken
+1;Martin;BasService;0800;0830;Taken;
+2;Nasrullah;StandardService;0830;0930;Taken;

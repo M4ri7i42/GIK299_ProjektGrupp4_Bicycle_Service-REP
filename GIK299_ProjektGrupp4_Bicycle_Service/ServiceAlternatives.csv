@@ -1,0 +1,6 @@
+Service;Price;Time
+BasService;600;30; 
+StandardService;1400;60;
+PremiumService;2000;90;
+ElCykelUppdatering;500;30;
+ElCykelTillagg;200;15;

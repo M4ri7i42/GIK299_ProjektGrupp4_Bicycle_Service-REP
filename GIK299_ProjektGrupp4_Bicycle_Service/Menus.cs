@@ -14,6 +14,10 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
         // The first menu that the user sees
         public void MainMenu()
         {
+
+            generalMethod.BookingsCSV_Path();
+
+
             bool activeMenu = true;
 
             while (activeMenu)
