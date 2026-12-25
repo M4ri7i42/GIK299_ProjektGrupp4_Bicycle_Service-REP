@@ -20,7 +20,12 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
             int redo_or_leave = 0;
             bool replayLoop = true; // Makse it possible to try and login multiple times if the first attempt failed
 
-            string path = (Path.GetFullPath("Accounts.csv")); // Sets the path for where to look for the file
+            
+
+
+            string path = filePath.AccountsCSV_Path(); // Doesn't work?
+
+
             string[] read_path = File.ReadAllLines(path); // The found data is stored in here
 
 
@@ -117,6 +122,14 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
         public void DisplayWeeklyBookings()
         {
             Console.Clear();
+            int NextWeek = 0;
+            int currentFirstdayOfweek = 1;
+            int currentLastdayOfweek = 7;
+           
+
+            
+
+
 
             string path = filePath.BookingsCSV_Path();
 
@@ -124,32 +137,60 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
 
 
-            for (int i = 1; i < read_path.Length; i++)
+            if (read_path.Length != currentFirstdayOfweek && read_path.Length != currentLastdayOfweek)
+            {
+
+            }
+
+
+
+            // How about checking each column? If (!splitLines[2])
+            //{
+            //  splitLines[2] = Console.WriteLine("");  
+            //}
+
+            // Actually, scratch this, we don't want anything but bookings in the csv file.
+
+
+            for (int i = 1; i < 8; i++)
             {
                 string[] splitLines = read_path[i].Split(';'); // Splits all lines so that each column can be grabbed individually
 
-                if (splitLines[6] == "1")
-                {
+                //if (splitLines[6] == "1")
+                //{
 
-                }
+                //}
 
-                else 
-                {
-                    Console.WriteLine($"[{i}]");
-                    Console.WriteLine($"Booking ID: {splitLines[0]}");
-                    Console.WriteLine($"Name: {splitLines[1]}");
-                    Console.WriteLine($"Service: {splitLines[2]}");
-                    Console.WriteLine($"Start Time: {splitLines[3]}");
-                    Console.WriteLine($"End Time: {splitLines[4]}");
-                    Console.WriteLine($"Available or Taken: {splitLines[5]}");
-                    Console.WriteLine($"Day: {splitLines[6]}");
-                    Console.WriteLine($"Month: {splitLines[7]}");
-                    Console.WriteLine($"Year: {splitLines[8]}");
-                    Console.WriteLine();
-                }
+                Console.WriteLine($"[{i}]");
+                Console.WriteLine($"Booking ID: {splitLines[0]}");
+                Console.WriteLine($"Name: {splitLines[1]}");
+                Console.WriteLine($"Service: {splitLines[2]}");
+                Console.WriteLine($"Start Time: {splitLines[3]}");
+                Console.WriteLine($"End Time: {splitLines[4]}");
+                Console.WriteLine($"Available or Taken: {splitLines[5]}");
+                Console.WriteLine($"Day: {splitLines[6]}");
+                Console.WriteLine($"Month: {splitLines[7]}");
+                Console.WriteLine($"Year: {splitLines[8]}");
+                Console.WriteLine();
+                
 
                 
             }
+
+
+            //Console.WriteLine("Press either <-- or --> to switch between weeks");
+            //ConsoleKeyInfo Input = Console.ReadKey(intercept: true);
+
+            //if (Input.Key == ConsoleKey.RightArrow)
+            //{
+            //    Console.WriteLine("Bam! RightArrow was pressed!");
+            //}
+
+            //else if (Input.Key == ConsoleKey.LeftArrow)
+            //{
+            //    Console.WriteLine("Bam! LeftArrow was pressed!");
+            //}
+            //Console.ReadLine();
 
 
 

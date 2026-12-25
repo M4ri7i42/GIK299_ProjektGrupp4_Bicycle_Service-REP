@@ -11,6 +11,7 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
         CustomerMethods customerMethod = new CustomerMethods();
         AdminMethods adminMethod = new AdminMethods();
 
+
         // The first menu that the user sees
         public void MainMenu()
         {
