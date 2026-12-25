@@ -4,8 +4,14 @@ using System.Text;
 
 namespace GIK299_ProjektGrupp4_Bicycle_Service
 {
+    
     internal class AdminMethods
     {
+
+        GeneralMethods generalMethod = new GeneralMethods();
+        CustomerMethods customerMethod = new CustomerMethods();
+        Paths filePath = new Paths();
+
 
         // Put here because the Customers didn't need an account but can be used for both
         public bool LoginMethod()
@@ -83,11 +89,7 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
         {
             Console.Clear();
 
-            string path = "";
-
-
-            path = (Path.GetFullPath("Bookings.csv"));
-
+            string path = filePath.BookingsCSV_Path();
 
             string[] read_path = File.ReadAllLines(path); // Reads all lines
 
@@ -101,11 +103,58 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
                 Console.WriteLine($"Service: {splitLines[2]}");
                 Console.WriteLine($"Start Time: {splitLines[3]}");
                 Console.WriteLine($"End Time: {splitLines[4]}");
+                Console.WriteLine($"Available or Taken: {splitLines[5]}");
+                Console.WriteLine($"Day: {splitLines[6]}");
+                Console.WriteLine($"Month: {splitLines[7]}");
+                Console.WriteLine($"Year: {splitLines[8]}");
                 Console.WriteLine();
             }
 
         }
 
+
+
+        public void DisplayWeeklyBookings()
+        {
+            Console.Clear();
+
+            string path = filePath.BookingsCSV_Path();
+
+            string[] read_path = File.ReadAllLines(path); // Reads all lines
+
+
+
+            for (int i = 1; i < read_path.Length; i++)
+            {
+                string[] splitLines = read_path[i].Split(';'); // Splits all lines so that each column can be grabbed individually
+
+                if (splitLines[6] == "1")
+                {
+
+                }
+
+                else 
+                {
+                    Console.WriteLine($"[{i}]");
+                    Console.WriteLine($"Booking ID: {splitLines[0]}");
+                    Console.WriteLine($"Name: {splitLines[1]}");
+                    Console.WriteLine($"Service: {splitLines[2]}");
+                    Console.WriteLine($"Start Time: {splitLines[3]}");
+                    Console.WriteLine($"End Time: {splitLines[4]}");
+                    Console.WriteLine($"Available or Taken: {splitLines[5]}");
+                    Console.WriteLine($"Day: {splitLines[6]}");
+                    Console.WriteLine($"Month: {splitLines[7]}");
+                    Console.WriteLine($"Year: {splitLines[8]}");
+                    Console.WriteLine();
+                }
+
+                
+            }
+
+
+
+
+        }
 
 
 
@@ -116,18 +165,28 @@ namespace GIK299_ProjektGrupp4_Bicycle_Service
 
             // Set true on empty spots in the list?
 
-            List<string> sessionID = new List<string>();
-            sessionID = []; // A list that will keep track of the session ID. This way the same ID won't be repeated twice
+            List<string> BookingID = new List<string>();
+            BookingID = []; // A list that will keep track of the session ID. This way the same ID won't be repeated twice
+
+            Console.WriteLine("Type Booking name: ");
+            string name = Console.ReadLine();
+
+            Console.WriteLine("Type service Type; ");
+            string service = Console.ReadLine();
 
 
+            // [1] Select service using an enum
+            // [2] Extract the service time 
 
-
-
-
+            // [3] Only display the options that can be fitted in with the 
 
         }
 
+        // If booked times, display them in the terminal.
+        // Otherwise, display a fixed set of days that are just empty. (Bloody genius!)
 
+
+        //record (DateOnly date, TimeOnly bookedTime, )
 
 
 
